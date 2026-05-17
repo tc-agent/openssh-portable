@@ -322,6 +322,7 @@ int main(void)
 	struct test_state *ts;
 	const int keytypes[] = { KEY_RSA, KEY_ECDSA, KEY_ED25519, -1 };
 	static const char * const kextypes[] = {
+		"mlkem768x25519-sha256",
 		"sntrup761x25519-sha512@openssh.com",
 		"curve25519-sha256@libssh.org",
 		"ecdh-sha2-nistp256",
@@ -401,6 +402,7 @@ do_kex(struct shared_state *st, struct test_state *ts, const char *kex)
 static void
 kex_tests(struct shared_state *st, struct test_state *ts)
 {
+	do_kex(st, ts, "mlkem768x25519-sha256");
 	do_kex(st, ts, "sntrup761x25519-sha512@openssh.com");
 	do_kex(st, ts, "curve25519-sha256@libssh.org");
 	do_kex(st, ts, "ecdh-sha2-nistp256");
